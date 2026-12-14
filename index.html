@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Уровень · Строительство частного дома</title>
+  <meta name="description" content="Подбор строительной компании, проверка сметы и Инженерный альбом дома. Демонстрация сервиса «Уровень».">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m-15.6 0 2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 14.3A9.3 9.3 0 0 1 9.7 3.1a9 9 0 1 0 11.2 11.2Z"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="diag" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="drag" viewBox="0 0 32 24"><path d="m9 7-5 5 5 5M23 7l5 5-5 5M16 4v16"/></symbol>
+  <symbol id="plane" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 11 21 3q2-1 1.6 1.8l-3.1 15q-.4 2-2.3.9l-6.7-5 7-8q.8-1-.3-.3l-10 6.4L2 12.3q-1.5-.5 0-1.3"/></symbol>
+</svg>
+<a href="#path" class="skip">К содержанию</a>
+<header hidden>
+  <a href="#home" class="brand"><img src="assets/mark.svg" width="40" height="26" alt="">Уровень</a>
+  <nav aria-label="Для заказчика"><a href="#audit">Смета</a><a href="#homes">Дома</a><a href="#fees">Стоимость</a><a href="#album">Альбом</a></nav>
+  <nav aria-label="Для подрядчика" hidden><a href="#rules">Правила</a><a href="#partner">Кабинет</a><a href="#apply">Отбор</a></nav>
+  <a class="swap" href="#builders">Строителям</a>
+</header>
+<main id="home">
+  <section class="opening">
+    <div class="photo" id="light">
+      <div class="scene">
+        <img class="sky" src="assets/sky.webp" alt="" fetchpriority="high">
+        <div class="night-sky"></div>
+        <div class="title">УРОВЕНЬ</div>
+        <img class="front" fetchpriority="high" src="assets/day.webp" alt="Дом с террасой и окнами в сад">
+        <img class="front night" src="assets/dusk.webp" alt="">
+        <canvas aria-hidden="true"></canvas>
+      </div>
+      <div class="orbit" role="group" aria-label="Освещение дома">
+        <svg viewBox="0 0 156 60" aria-hidden="true"><path d="M23 35Q78 -5 133 35"/></svg>
+        <button aria-label="Солнечный свет" aria-pressed="true"><svg><use href="#sun"/></svg></button>
+        <button aria-label="Вечерний свет" aria-pressed="false"><svg><use href="#moon"/></svg></button>
+      </div>
+    </div>
+    <div class="promise frame">
+      <h1>Дом без переплат и скрытой халтуры</h1>
+      <p>Подберём подрядчика из десяти проверенных компаний, автоматически сверим смету с рынком и соберём Инженерный альбом. Для вас <b>0 ₽</b>. Платит подрядчик.</p>
+      <div class="actions"><a class="cta" href="#start">Обсудить мой дом <svg><use href="#diag"/></svg></a><a class="line" href="#estimate" data-quote>Проверить готовую смету</a></div>
+    </div>
+  </section>
+  <section id="path" class="frame chapter">
+    <h2>С чего вы начинаете?</h2>
+    <div class="switch" id="scenarios" role="group" aria-label="Точка старта">
+      <button aria-pressed="true">Участка ещё нет</button><button>Участок уже куплен</button><button>Есть проект или смета</button><button>Смотрю готовый дом</button>
+    </div>
+    <ol class="steps" aria-live="polite">
+      <li><h3></h3><p></p></li><li><h3></h3><p></p></li><li><h3></h3><p></p></li>
+    </ol>
+    <p id="incentive">Когда бригады заняты, компания ставит новые заказы на паузу. За повторяющийся брак она теряет место в десятке.</p>
+    <a class="line" href="#builders">Как компания попадает в десятку <svg><use href="#diag"/></svg></a>
+  </section>
+  <section id="audit" class="tint">
+    <div class="frame pairing">
+      <div>
+        <h2>Не дадим раздуть смету</h2>
+        <p>Мы IT-компания. Система приводит сметы к одной форме и сверяет цены по десяткам строек в регионе. Выберите пример на экране телефона.</p>
+        <dl class="lines">
+          <dt>Искать самому</dt><dd>У одного подрядчика доставка включена, у другого она появится в счёте позже.</dd>
+          <dt>Заказать технадзор после подписания</dt><dd>Работы можно проверить. Для изменения договора понадобится согласие подрядчика.</dd>
+          <dt>Строить с «Уровнем»</dt><dd>Наш специалист возвращает смету на перерасчёт до подписания. Потом каждую доплату обе стороны подтверждают в Telegram. История остаётся у вас.</dd>
+        </dl>
+        <a class="line" href="#start" data-quote>Начать со своей сметы <svg><use href="#diag"/></svg></a>
+      </div>
+      <div id="estimate" class="device" aria-label="Пример Telegram для заказчика">
+        <div class="chat">
+          <div class="bubble file"><svg viewBox="0 0 32 38"><path d="M3 2h17l9 9v25H3zM20 2v10h9M9 19h14M9 25h9"/></svg><div><b>Смета.xlsx</b><small id="row"></small></div></div>
+          <div class="bubble report" aria-live="polite">
+            <b id="issue"></b><p id="finding"></p>
+            <div class="meter" aria-hidden="true"><i></i></div>
+            <div class="legend"><span id="market">Рынок</span><b id="deviation"></b></div>
+            <p id="decision"></p>
+          </div>
+          <div id="cases" class="keyboard" role="group" aria-label="Сценарии проверки">
+            <button>Завышение цены</button><button>Скрытая работа</button><button>Подмена материала</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="homes" class="frame chapter">
+    <div class="section-top">
+      <h2>Один стандарт для любого дома</h2>
+      <div class="switch" id="sizes" role="group" aria-label="Примерная площадь">
+        <button>100 м²</button><button>150 м²</button><button>220 м²</button>
+      </div>
+    </div>
+    <figure class="showcase">
+      <div class="house">
+        <img src="assets/small.webp" loading="lazy" alt="Компактный одноэтажный дом">
+        <img src="assets/family.webp" loading="lazy" alt="Семейный дом с крытой террасой" hidden>
+        <img src="assets/grand.webp" loading="lazy" alt="Двухэтажный дом со вторым светом" hidden>
+      </div>
+      <figcaption aria-live="polite">
+        <div><h3 id="house-name"></h3><p id="house-story"></p></div>
+        <div><b>Что проверим</b><p id="house-work"></p></div>
+        <a class="line" href="#start" id="choose">Выбрать площадь <svg><use href="#diag"/></svg></a>
+      </figcaption>
+    </figure>
+  </section>
+  <section id="quality" class="frame chapter">
+    <div class="section-top">
+      <h2>«И так сойдёт» у нас не подписывают</h2>
+      <div class="switch" id="nodes" role="group" aria-label="Узел для сравнения">
+        <button>Утепление</button><button>Коллектор</button><button>Электрощит</button>
+      </div>
+    </div>
+    <div class="compare">
+      <div class="pair"><img src="assets/roof-good.webp" loading="lazy" alt="Ровный слой утеплителя"><img src="assets/roof-bad.webp" alt="Утеплитель со щелями" loading="lazy"></div>
+      <div class="pair" hidden><img src="assets/pipes-good.webp" alt="Трубы выровнены и закреплены" loading="lazy"><img src="assets/pipes-bad.webp" alt="Перекрещенные трубы у коллектора" loading="lazy"></div>
+      <div class="pair" hidden><img src="assets/panel-good.webp" alt="Маркировка автоматов и схема на дверце" loading="lazy"><img src="assets/panel-bad.webp" alt="Перепутанные провода без подписей" loading="lazy"></div>
+      <span class="before">До</span><span class="after">После</span>
+      <div class="handle"><svg viewBox="0 0 32 24"><use href="#drag"/></svg></div>
+      <input id="split" type="range" min="0" max="100" value="48" aria-label="Доля фотографии до переделки">
+    </div>
+    <div class="caption"><p id="defect" aria-live="polite"></p><p><b>Не закрываем акт этапа, пока брак не переделан по договору за счёт подрядчика.</b></p></div>
+  </section>
+  <section id="fees" class="tint">
+    <div class="frame chapter">
+      <h2>Кто за что платит</h2>
+      <div class="prices">
+        <article>
+          <h3>Цифровое сопровождение</h3>
+          <strong>0 ₽</strong>
+          <p>Строительная компания платит нам за заказ из своего рекламного бюджета. Цена для вас остаётся прямой.</p>
+          <ul>
+            <li>Подбор из десяти проверенных компаний региона</li>
+            <li>Сверка сметы и изменений с рынком</li>
+            <li>Договор с критериями приёмки и переделкой за счёт подрядчика</li>
+            <li>Наш специалист в Telegram по срокам и спорным вопросам</li>
+            <li>Фото скрытых работ и подготовка актов нейросетью</li>
+            <li>Паспорт дома и печатный Инженерный альбом</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Выездной инженерный контроль</h3>
+          <strong id="sum">от 12 000 ₽</strong>
+          <p>Выезд по желанию. Выберите отдельные этапы или пакет с итоговой проверкой и тепловизором.</p>
+          <fieldset id="visits" aria-label="Выездные проверки">
+            <label><input type="checkbox" value="12000">Геодезия, посадка дома и оси<b>12 000 ₽</b></label>
+            <label><input type="checkbox" value="15000">Фундамент и арматура до заливки<b>15 000 ₽</b></label>
+            <label><input type="checkbox" value="15000">Стены, перемычки и армопояс<b>15 000 ₽</b></label>
+            <label><input type="checkbox" value="15000">Кровля и утепление до обшивки<b>15 000 ₽</b></label>
+            <label><input type="checkbox" value="15000">Сети, отопление и электрощит<b>15 000 ₽</b></label>
+            <label><input type="checkbox" value="75000">Полный контроль до сдачи с тепловизором<b>от 75 000 ₽</b></label>
+          </fieldset>
+        </article>
+      </div>
+      <div class="footnote"><p>Выезды указаны ориентировочно. Тарифы фиксируем до старта. Стоимость самого дома рассчитает подрядчик по вашему проекту.</p><a href="#start" class="line">Обсудить условия <svg><use href="#diag"/></svg></a></div>
+    </div>
+  </section>
+  <section id="album" class="frame chapter">
+    <h2>Инженерный альбом дома</h2>
+    <p>Через десять лет вы захотите перенести кухню. Откроете папку со схемами и сразу покажете мастеру, где кабель и как идут трубы под полом. Цифровая копия останется в Паспорте дома.</p>
+    <div class="album-grid">
+      <div>
+        <div class="switch" id="leaves" role="group" aria-label="Раздел альбома">
+          <button>Схема электрики</button><button>Фото труб до стяжки</button><button>Акты и гарантии</button>
+        </div>
+        <figure class="leaf">
+          <img src="assets/album.webp" alt="Открытая папка со схемами сетей в прозрачных листах" loading="lazy">
+          <figcaption>Лист 08. Линии питания и группы на щите</figcaption>
+        </figure>
+        <figure class="leaf" hidden>
+          <img src="assets/record.webp" alt="Водяной тёплый пол у окна до стяжки" loading="lazy">
+          <figcaption>Лист 11. Тёплый пол в гостиной до стяжки</figcaption>
+        </figure>
+        <article class="leaf document" id="passport" hidden>
+          <img src="assets/mark.svg" width="55" height="36" alt="">
+          <h3>Паспорт дома</h3>
+          <dl>
+            <dt>Лист 06 · Кровля</dt><dd>Акт осмотра утепления. Приложены фото примыканий.</dd>
+            <dt>Лист 09 · Гарантии</dt><dd>Подрядчик, сроки и порядок обращения по договору. Паспорта оборудования.</dd>
+            <dt>Лист 12 · Отопление</dt><dd id="page-status"></dd>
+          </dl>
+        </article>
+      </div>
+      <div class="binding">
+        <h3>Как фото попадает в альбом</h3>
+        <p>Подрядчик отправляет в Telegram три снимка за 20 секунд. Нейросеть готовит описание и проект акта. Попробуйте на примере гостиной.</p>
+        <div class="writer"></div>
+      </div>
+    </div>
+    <button class="line" id="ready">Как проверяем готовый дом перед покупкой <svg><use href="#diag"/></svg></button>
+  </section>
+  <section>
+    <img class="dinner" src="assets/evening.webp" loading="lazy" alt="Вечерний ужин с друзьями на террасе">
+    <div id="start" class="frame chapter end-grid">
+      <div><h2>Расскажите о вашем доме</h2><p>Один разговор с нашим специалистом. Без рассылки вашего номера строительным компаниям.</p></div>
+      <form id="family-form" autocomplete="off">
+        <label>С чего начнём<select id="stage"></select></label>
+        <label>Площадь дома<select id="area"><option>Ещё выбираю</option><option>Около 100 м²</option><option>Около 150 м²</option><option>Около 220 м²</option></select></label>
+        <label>Район или город<input id="town" required maxlength="60" pattern=".*\S.*" placeholder="Например, Истра"></label>
+        <p id="selected"></p>
+        <button class="cta">Собрать заявку <svg><use href="#go"/></svg></button>
+        <small>Демо. Возьмите вымышленный пример. Данные остаются в этой вкладке.</small>
+        <output aria-live="polite"></output>
+      </form>
+    </div>
+  </section>
+</main>
+<main id="builders" hidden>
+  <section class="opening">
+    <div class="photo site-photo">
+      <div class="scene">
+        <img class="sky" src="assets/build.webp" alt="">
+        <div class="title" aria-hidden="true">СТАНДАРТ</div>
+        <img class="front" src="assets/truss.webp" alt="Стропила дома в утреннем свете, на переднем плане лазерный уровень">
+      </div>
+    </div>
+    <div class="promise frame">
+      <h1>Стандарт сильных</h1>
+      <p><b>Не боитесь проверок?</b> Загрузим ваши бригады заказами. Отбираем десять компаний в регионе. Платите только за результат.</p>
+      <div class="actions"><a class="cta" href="#apply">Пройти отбор <svg><use href="#diag"/></svg></a><a class="line" href="#home">На страницу заказчика</a></div>
+    </div>
+  </section>
+  <section id="economy" class="frame chapter">
+    <h2>Платите за заказ</h2>
+    <table>
+      <thead><tr><th scope="col">Самостоятельный поиск</th><th scope="col">Через «Уровень»</th></tr></thead>
+      <tbody>
+        <tr><td>Рекламу уже оплатили. Телефон молчит или звонят узнать цену.</td><td><b>0 ₽ авансом.</b> Платите за результат. Из этих денег семья получает договор, сверку сметы и альбом.</td></tr>
+        <tr><td>Потратили полдня на выезд. Участок ещё выбирают.</td><td>До выезда у вас есть район, сведения об участке, проектная задача и бюджет семьи.</td></tr>
+        <tr><td>Конкурент убрал доставку и ввод сетей. Его предложение выглядит дешевле.</td><td>Система сравнивает одинаковый объём работ. Пропуски видны сразу, менять качество ради цены незачем.</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section id="rules" class="frame chapter two">
+    <img src="assets/inspector.webp" loading="lazy" alt="Инженер «Уровня» проверяет кладку уровнем">
+    <div>
+      <h2>Четыре правила отбора</h2>
+      <p>Смотрим готовые дома и текущую стройку, проверяем сроки по актам и разбираем смету на одном проекте. Проходят не все.</p>
+      <dl class="lines">
+        <dt>Прямая цена</dt><dd>Без надбавки к цене для семьи. Вознаграждение идёт из бюджета на привлечение. Система сверяет ставки с рынком.</dd>
+        <dt>Открытая смета</dt><dd>Укажите объёмы, марки и исключения. Дополнительные работы начинаются после согласования цены в Telegram обеими сторонами.</dd>
+        <dt>Приёмка по договору</dt><dd>Допуски известны заранее. Если инженер «Уровня» зафиксирует отклонение, вы исправите его за свой счёт до закрытия акта. Личные предпочтения в проверку не входят.</dd>
+        <dt>Рейтинг определяет очередь</dt><dd>Качество и соблюдение сроков дают приоритет. При систематическом браке закрываем доступ к заказам.</dd>
+      </dl>
+    </div>
+  </section>
+  <section id="partner" class="tint">
+    <div class="frame pairing">
+      <div>
+        <h2>Три фото вместо вечера с бумагами</h2>
+        <p>Снимите скрытые работы и отправьте три фото в Telegram за 20 секунд. Нейросеть соберёт проект акта и лист альбома. Вам останется проверить и подтвердить.</p>
+        <p>Каждый лист остаётся в Паспорте дома. Когда друзья спросят хозяев, кто так строит, рядом со схемой будет название вашей компании.</p>
+        <h3>Бригады заняты?</h3>
+        <p>Перейдите в «Загрузку» на телефоне. На паузе новые заказы не приходят, рейтинг сохраняется. Освободится бригада, откройте приём снова.</p>
+        <a class="line" href="#apply">Указать мощность <svg><use href="#diag"/></svg></a>
+      </div>
+      <div class="device" aria-label="Пример Telegram для подрядчика">
+        <div class="chat">
+          <div id="modes" role="group" class="keyboard" aria-label="Кабинет подрядчика"><button>ИИ · 20 секунд</button><button>Загрузка</button></div>
+          <div class="writer"></div>
+          <div class="orders" hidden>
+            <div class="bubble">
+              <b>В работе · 2 дома</b>
+              <p>Истра · 150 м² · кровля<br>Клин · 100 м² · стены</p>
+              <div class="rating"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="m12 1 3.4 7 7.6 1.1-5.5 5.3 1.3 7.6L12 18.4 5.2 22l1.3-7.6L1 9.1 8.6 8Z"/></svg> 4,9 из 5</b><span id="rank"></span></div>
+            </div>
+            <div class="bubble" id="job" aria-live="polite"></div>
+            <button class="telegram" id="pause" role="switch" aria-checked="true"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="apply" class="frame chapter end-grid">
+    <div><h2>Сколько домов возьмёте в месяц без потери качества?</h2><p>В анкете отметьте район, технологию и готовность работать по Стандарту. Следующий шаг отбора состоит в разборе вашей сметы и осмотре объекта.</p></div>
+    <form id="partner-form">
+      <label class="capacity">Новых объектов в месяц <output for="power" id="volume">3</output><input type="range" id="power" min="1" max="10" value="3"></label>
+      <label>Район<select id="district" required><option value="">Выберите район</option><option>Истра</option><option>Клин</option><option>Дмитров</option><option>Одинцово</option><option>Другой район</option></select></label>
+      <label>Основная технология<select id="tech" required><option value="">Выберите технологию</option><option>Газобетон</option><option>Кирпич</option><option>Каркас</option><option>Брус</option><option>Монолит</option></select></label>
+      <fieldset><legend>Готовы соблюдать все четыре условия</legend>
+        <label><input required type="checkbox">Сохраняем прямую цену для семьи</label>
+        <label><input required type="checkbox">Раскрываем смету и согласуем изменения</label>
+        <label><input required type="checkbox">Фиксируем работы и исправляем брак за свой счёт</label>
+        <label><input required type="checkbox">Согласны с проверками и очередью по рейтингу</label>
+      </fieldset>
+      <button class="cta">Проверить анкету <svg><use href="#go"/></svg></button>
+      <small>Демо без отправки. Анкета не означает вступление в десятку.</small>
+      <output aria-live="polite"></output>
+    </form>
+  </section>
+</main>
+<footer class="frame">
+  <a href="#home" class="brand"><img src="assets/mark.svg" width="40" height="26" alt="">Уровень</a>
+  <small>Демонстрация сервиса. Объекты и примеры условные.</small>
+  <a class="swap" href="#builders">Строителям</a>
+</footer>
+<dialog id="review" aria-labelledby="review-title" closedby="any">
+  <form method="dialog"><button aria-label="Закрыть" autofocus><svg><use href="#cross"/></svg></button></form>
+  <h2 id="review-title">Проверка готового дома</h2>
+  <ol>
+    <li>Просим проект, акты скрытых работ и гарантии. Отмечаем, что осталось без подтверждения.</li>
+    <li>Согласуем объём и цену выезда. Наш специалист сравнит доступные узлы, сети и планировку с документами.</li>
+    <li>Вы получите список замечаний и вопросов продавцу до решения о покупке. Скрытые узлы без фото или вскрытия подтвердить нельзя.</li>
+  </ol>
+  <a class="cta" href="#start">Начать проверку</a>
+</dialog>
+<dialog id="viewer" aria-labelledby="zoom-title" closedby="any">
+  <form method="dialog"><button aria-label="Закрыть фото" autofocus><svg><use href="#cross"/></svg></button></form>
+  <figure><div id="zoom"></div><figcaption id="zoom-title" aria-live="polite"></figcaption></figure>
+  <div class="paging"><button aria-label="Предыдущее фото"><svg><use href="#go"/></svg></button><button aria-label="Следующее фото"><svg><use href="#go"/></svg></button></div>
+</dialog>
+<template id="phone">
+  <div class="rim"><div class="screen">
+    <div class="status" aria-hidden="true">9:41<i></i>
+      <svg viewBox="0 0 68 14"><path fill="currentColor" stroke="none" d="M0 9h3v5H0zm5-3h3v8H5zm5-3h3v11h-3zm5-3h3v14h-3z"/><path stroke-width="2.4" d="M23 4q7-6 14 0M26 7q4-4 8 0m-5 3 1 1 1-1"/><rect x="43" y="1" width="21" height="12" rx="3" stroke-width="1"/><rect x="45" y="3" width="17" height="8" rx="1" fill="currentColor" stroke="none"/><path d="M66 5v4"/></svg>
+    </div>
+    <div class="contact"><svg aria-hidden="true"><use href="#plane"/></svg><div><b></b><small>бот · демо</small></div><img src="assets/mark.svg" width="36" height="36" alt=""></div>
+    <div class="messages"></div>
+    <div class="homebar"></div>
+  </div></div>
+</template>
+<template id="photos">
+  <div class="bubble evidence">
+    <div class="strip">
+      <button type="button" aria-label="Увеличить общий план"><img src="assets/record.webp" alt="Гостиная до укладки стяжки" loading="lazy"></button>
+      <button type="button" aria-label="Увеличить коллектор"><img src="assets/pipes-good.webp" alt="Коллектор отопления" loading="lazy"></button>
+      <button type="button" aria-label="Увеличить поворот труб"><img src="assets/bend.webp" alt="Поворот труб у панорамного окна" loading="lazy"></button>
+    </div>
+    Гостиная · Отопление · 3 фото
+  </div>
+  <div class="message bubble" aria-live="polite"></div>
+  <button class="send telegram"></button>
+  <a class="passport" href="#passport" hidden>Открыть лист 12 <svg><use href="#diag"/></svg></a>
+</template>
+</body>
+</html>
