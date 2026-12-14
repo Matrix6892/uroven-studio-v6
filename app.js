@@ -42,7 +42,7 @@ const starts = [
   ['Запросим документы дома','Начнём с проекта, актов и гарантий продавца. Проверим, какие скрытые работы подтверждены фотографиями.']
 ];
 const steps = [
-  ['Закрепим условия в договоре','До старта запишем цену, сроки, марки и критерии приёмки. Отклонения подрядчик исправляет за свой счёт.'],
+  ['Закрепим условия в договоре','Вместе выберем материалы и работы. Закрепим в договоре цену, сроки и критерии приёмки. Отклонения подрядчик исправляет за свой счёт.'],
   ['Соберём альбом дома','Сверим этапы с графиком. Акты, схемы и фото скрытых работ войдут в Паспорт дома. Вы получите и папку с ламинированными листами.']
 ];
 const purchase = [
@@ -56,7 +56,7 @@ const start = choices('#scenarios', i => {
   stage.selectedIndex = i;
   $('#incentive').hidden = i===3;
   const plan = [starts[i], ...(i===3 ? purchase : steps)];
-  all('.steps li').forEach((li,j) => {
+  all('#path .steps li').forEach((li,j) => {
     $('h3',li).textContent = plan[j][0];
     $('p',li).textContent = plan[j][1];
   });
@@ -74,7 +74,7 @@ const cases = [
 choices('#cases', i => {
   const [row,title,finding,position,deviation,decision] = cases[i];
   setText('#row',row); setText('#issue',title); setText('#finding',finding);
-  setText('#market','Рынок от −10% до +10%'); setText('#deviation',deviation); setText('#decision',decision);
+  setText('#market','Пример рынка ±10%'); setText('#deviation',deviation); setText('#decision',decision);
   $('.meter').style.setProperty('--position',position+'%');
 });
 
@@ -116,10 +116,12 @@ function summarize() {
   const sum = picked.reduce((total,el) => total + Number(el.value),0);
   const pkg = picked.some(el=>el.value==='75000');
   const cost = (pkg?'от ':'')+sum.toLocaleString('ru-RU')+' ₽';
-  setText('#sum',sum?cost:'от 12 000 ₽');
+  const thermal = picked.some(el=>el.value==='0');
+  setText('#sum',sum?cost:thermal?'По запросу':'от 12 000 ₽');
+  $('#thermal-note').hidden=!thermal;
   const details = picked.map(el => el.nextSibling.textContent.toLowerCase()).join(', ');
   setText('#selected',stage.selectedIndex===3 ? 'Осмотр готового дома согласуется отдельно.' :
-    'Цифровое сопровождение 0 ₽. '+(sum?'Выезды '+cost+'. Выбрано: '+details+'.':'Без выездов на участок.'));
+    'Сопровождение и аудит фундамента включены, 0 ₽. '+(picked.length? (sum?'Дополнительные выезды '+cost+'. ':'')+'Выбрано: '+details+'.'+(thermal?' Стоимость тепловизионного осмотра согласуем отдельно.':''):'Без дополнительных выездов.'));
 }
 $('#visits').addEventListener('change',event=>{
   if(event.target.checked) all('#visits input').forEach(el=>{
@@ -213,9 +215,11 @@ all('main form').forEach(form=>{
 
 const header=$('header');
 let page;
-function bar() { header.hidden=scrollY<$('.photo',page).offsetHeight*.58; }
+function bar() { if (!page) return; header.hidden=scrollY<$('.photo',page).offsetHeight*.58; }
 function route(){
   const id=location.hash.slice(1);
+  if ($('#landing') && ['client','builder','auditor'].includes(id)) { page=null; return; }
+  if ($('#landing')) $('#landing').hidden=false;
   const target=document.getElementById(id);
   const isBuilder=!!target?.closest('#builders');
   const next=isBuilder?$('#builders'):$('#home');
@@ -372,7 +376,7 @@ if(!reduced.matches && 'IntersectionObserver' in window){
     el.replaceChildren(...words.flat());
     observer.unobserve(el);
   }),{threshold:.2});
-  all('h1,#album h2').forEach(el=>observer.observe(el));
+  all('.opening h1,#album h2').forEach(el=>observer.observe(el));
 }
 
 // The photos in the builder's draft and the family's Passport share one viewer.

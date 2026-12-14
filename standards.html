@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Стандарты работы и аудит фундамента · Уровень</title>
+  <meta name="description" content="Что отправить до договора, как оформить скрытые работы и что проверить до заливки фундамента.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="standards.css">
+  <script defer src="choice.js"></script>
+  <script defer src="standards.js"></script>
+</head>
+<body>
+<div id="guide">
+  <a class="skip" href="#guide-content">К содержанию</a>
+  <div class="guide-head frame">
+    <a class="brand" href="index.html#home"><img src="assets/mark.svg" width="40" height="26" alt="">Уровень</a>
+    <nav aria-label="Стандарт для каждой стороны">
+      <a href="#client">Заказчику</a><a href="#builder" aria-current="page">Строителю</a><a href="#auditor">Аудитору</a>
+    </nav>
+    <button type="button" class="copy-guide">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 1"/></svg>
+      <span>Скопировать ссылку</span>
+    </button>
+    <div class="share-note" role="status" hidden></div>
+  </div>
+  <main id="guide-content" tabindex="-1">
+    <section class="guide-lead frame">
+      <div>
+        <p class="guide-kicker">Стандарты работы</p>
+        <h1 id="guide-title">Как сдать фундамент с первого раза</h1>
+        <p id="guide-intro">До вязки арматуры инженер разберёт чертёж с бригадой. Перед заливкой проверит те же восемь пунктов. Если возникнет спор, у вас останутся замеры и фото.</p>
+        <div class="guide-actions">
+          <button class="cta" data-jump="ready-list">Проверить 8 пунктов</button>
+          <button class="line" data-jump="samples">Смета, фото и голосовое</button>
+        </div>
+      </div>
+      <figure class="inspection">
+        <div class="site-frame">
+          <img id="scene-img" src="assets/hero-foundation.webp" fetchpriority="high" alt="Каркас фундаментной плиты в опалубке до заливки бетона">
+          <div class="pins" role="group" aria-label="Детали на фотографии"></div>
+        </div>
+        <figcaption aria-live="polite"><b></b><span></span></figcaption>
+      </figure>
+    </section>
+
+    <section class="frame chapter guide-border" data-for="client" id="family-steps" hidden>
+      <h2>Три шага до заливки</h2>
+      <ol class="steps">
+        <li><h3>До договора</h3><p>Сверяем объёмы и цены. Видно, включены ли подготовка дна, доставка бетона и насос. Вы знаете, за что заплатите.</p></li>
+        <li><h3>До вязки арматуры</h3><p>Инженер и бригада разбирают чертёж на участке. Место для ввода воды можно уточнить, пока каркас ещё не собран.</p></li>
+        <li><h3>Перед заливкой</h3><p>Инженер измеряет открытый каркас. Если есть отклонения от проекта, подрядчик исправляет их за свой счёт до подписания допуска.</p></li>
+      </ol>
+    </section>
+    <section class="tint" data-for="client" hidden>
+      <div class="frame chapter two family-proof">
+        <img src="assets/album.webp" alt="Раскрытая папка со схемами и листами скрытых работ" loading="lazy">
+        <div>
+          <h2>Что останется у вас</h2>
+          <p>В Паспорте фундамента будут семь снимков с привязкой к чертежу, результаты замеров и подписанный акт. При поставке добавим документ о качестве бетона с завода.</p>
+          <p>Даже когда сталь скроет бетон, можно будет показать проектировщику, как собран угол и где проходят вводы.</p>
+          <details><summary>Что можно проверить на участке</summary><p>До закрытия основания снимают дно и подготовку с рейкой. На осмотре видны гильзы труб, опалубка, опоры сеток, расстояния между стержнями и длина стыков. Если участок уже скрыт, инженер отметит это в акте.</p></details>
+          <details><summary>Где заканчивается проверка</summary><p>Осмотр по чертежу не заменяет исследование грунта, расчёт конструкции и испытания прочности бетона. За качество строительства и гарантию отвечает подрядчик.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit-one" data-for="auditor" class="frame chapter guide-border" hidden>
+      <div class="guide-split">
+        <div>
+          <h2>Восемь вопросов бригаде</h2>
+          <p>Визит 1 занимает около 20–30 минут. Попросите показать решение на чертеже и на площадке. Отметьте разобранные вопросы. Всё, что осталось неясным, передайте конструктору до вязки.</p>
+          <button class="line print-guide" data-print="questions">Распечатать памятку бригаде</button>
+        </div>
+        <div id="questions" class="field-list"></div>
+      </div>
+    </section>
+    <section class="tint" data-for="auditor" hidden>
+      <div class="frame chapter two visit-window">
+        <img src="assets/builder-rebar-detail.webp" alt="Первый угол каркаса, рулетка и фиксаторы у опалубки" loading="lazy">
+        <div><h2>Три фото за 48 часов</h2>
+          <p>За двое суток до заливки запросите общий вид каркаса, край с фиксаторами и рулеткой, первый угол крупно. Укажите на снимке место, где нужно уточнить размер.</p>
+          <p>Перед отъездом с первого визита оставьте бригаде памятку. Забронируйте второй визит минимум за три рабочих дня.</p>
+          <button class="line" data-jump="ready-list">Перейти к замерам второго визита</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tint" id="samples" data-for="builder client">
+      <div class="frame chapter">
+        <div class="section-top">
+          <div><h2>Три сообщения со стройки</h2><p>На фото и согласования у строителя уйдёт около часа за всю стройку. Попробуйте на примерах.</p></div>
+          <div class="switch" role="group" aria-label="Примеры оформления" id="sample-switch">
+            <button aria-pressed="true">Смета</button><button aria-pressed="false">Фото</button><button aria-pressed="false">Голосовое</button>
+          </div>
+        </div>
+        <div class="example" id="estimate-sample">
+          <div>
+            <h3>Пришлите свой Excel или PDF</h3>
+            <p>Нужны смета на конкретный дом и чертёж. Формат оставьте как есть. Укажите марки, объёмы и что оплачивается отдельно.</p>
+            <p>Система сверяет количество по проекту и сравнивает одинаковые комплектации с предложениями поставщиков и стройками в регионе.</p>
+            <details><summary>Какие строки проверяются</summary>
+              <p>Земляные работы, подготовка и защита основания, сталь, бетон, стены, перекрытия, кровля, окна и вводы сетей. Отдельно смотрим доставку, технику и монтаж.</p>
+              <p>Цена ниже обычной может означать пропущенную работу. Если цена выше, проверим причину, например сложный подъезд. Обоснованную разницу покажем семье.</p>
+            </details>
+          </div>
+          <div class="quote-sheet">
+            <small>Пример сметы · Бетон В25 · 1 м³</small>
+            <label for="rate">Цена подрядчика <output id="rate-value" for="rate"></output></label>
+            <div class="rate-rail"><input id="rate" type="range" min="5000" max="10000" step="100" value="6900" aria-describedby="range-market"></div>
+            <small id="range-market">Пример рынка с доставкой от 7 000 до 8 000 ₽</small>
+            <label class="tick"><input id="delivered" type="checkbox">Доставка уже входит в цену</label>
+            <div class="quote-result" aria-live="polite"><b></b><p></p></div>
+          </div>
+        </div>
+        <div class="example" id="photo-sample" hidden>
+          <div class="shot">
+            <img src="assets/builder-photo-cable.webp" loading="lazy" alt="Строитель снимает кабель на полу рядом с линейкой">
+            <div class="switch" role="group" aria-label="Снимок для Паспорта"><button aria-pressed="true">Кабель</button><button aria-pressed="false">Угол фундамента</button></div>
+          </div>
+          <div>
+            <div id="photo-before"><h3>Пока видно, как идёт кабель</h3><p>Снимите трассу до стяжки. В кадре нужны угол комнаты, поворот кабеля и линейка. Выберите комнату в чате объекта.</p></div>
+            <article class="photo-leaf" hidden aria-live="polite">
+              <small></small><h3></h3>
+              <div><img alt=""><p></p></div>
+              <b></b>
+            </article>
+            <button class="cta" id="send-shot">Отправить фото в бот</button>
+            <small>Демонстрация. Снимки остаются на этом устройстве.</small>
+          </div>
+        </div>
+        <div class="example" id="voice-sample" hidden>
+          <div>
+            <h3>Семья просит ещё две розетки</h3>
+            <p>Назовите место, объём, цену и срок. Проверьте расшифровку, прежде чем отправить её семье.</p>
+            <audio preload="none" src="assets/kitchen.mp3"></audio>
+            <button type="button" id="play-note" aria-label="Слушать пример голосового сообщения">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12L7 20Z" fill="currentColor"/></svg>
+              <span class="wave" aria-hidden="true"></span><span class="clock">0:15</span>
+            </button>
+            <p id="transcript"></p>
+            <button class="line" id="recognize">Показать расшифровку и расчёт</button>
+            <small>Учебная запись и готовая расшифровка. Микрофон выключен.</small>
+          </div>
+          <div class="quote-sheet change" aria-live="polite">
+            <small>Дом 12 · Изменение к смете</small>
+            <div id="before-voice"><h3>Работы ещё не начаты</h3><p>Устная просьба не меняет цену договора. После согласования у обеих сторон останется одна запись.</p></div>
+            <div id="after-voice" hidden>
+              <h3>Кухня, две розетки у окна</h3>
+              <dl><dt>Кабель и монтаж</dt><dd>+6 000 ₽</dd><dt>Срок сдачи</dt><dd>Без изменений</dd></dl>
+              <p id="voice-status"></p>
+              <button class="cta" id="accept-change">Передать семье</button>
+              <button class="line" id="decline-change" hidden>Оставить прежнюю смету</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-for="builder client" class="decision-demo frame chapter" aria-label="Выбор до договора"></section>
+
+    <section class="frame chapter guide-border" id="ready-list" data-for="builder auditor">
+      <div class="guide-split">
+        <div>
+          <h2 id="list-title">Готовы к заливке?</h2>
+          <p id="list-lead">Пройдите чек-лист вместе с бригадой. Откройте пункт, чтобы увидеть, что измерят на месте.</p>
+          <div class="check-total"><span role="status"></span><progress max="8" value="0" aria-label="Готовность к визиту"></progress></div>
+          <div class="list-actions"><button class="line print-guide" data-print="check">Распечатать чек-лист</button>
+          <button class="line" id="reset-list">Сбросить отметки</button></div>
+          <small>Примеры для монолитного фундамента. Инженер уточняет применимые допуски по проекту, грунтам и действующим нормам. Отметки не дают разрешения на заливку.</small>
+          <img class="list-photo" src="assets/builder-rebar-detail.webp" alt="Рулетка поперёк каркаса у стыка двух щитов опалубки" loading="lazy">
+        </div>
+        <div id="measurements" class="field-list"></div>
+      </div>
+    </section>
+
+    <section class="tint" data-for="builder" id="guarantee">
+      <div class="frame chapter two">
+        <img src="assets/auditor-previsit.webp" alt="Разбор чертежа с бригадой до вязки арматуры" loading="lazy">
+        <div>
+          <h2>Насос не ждёт инженера</h2>
+          <p>Забронируйте осмотр минимум за три рабочих дня. За 48 часов до заливки пришлите три фото. Нужны общий план, край с рулеткой и первый угол.</p>
+          <p>Подтвердите готовность. «Уровень» гарантирует выезд в согласованное время в пределах 24 часов после подтверждения. Если инженер задержится, приедет резервный за наш счёт.</p>
+          <p><b>Платный заказ бетона и насоса только после подписания допуска.</b></p>
+          <small>Срок и условия компенсации фиксируются в договоре до старта.</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="tint" data-for="auditor" id="permit" hidden>
+      <div class="frame chapter guide-split">
+        <div><h2>Акт-допуск на одном листе</h2>
+          <p>Приложите два ранних фото основания и пять снимков осмотра. Отметьте недоступные зоны. При расхождении запишите ось, требование, замер и позицию подрядчика.</p>
+          <p>Заключение по доступным узлам даёт инженер. До устранения критических отклонений или получения недостающих данных допуска нет.</p>
+          <button class="cta print-guide" data-print="permit">Печать акта / PDF</button>
+        </div>
+        <article class="permit-view">
+          <small>Образец для заполнения на объекте</small>
+          <h3>Акт-допуск к бетонированию</h3>
+          <label>Код объекта <input id="site-code" maxlength="24" placeholder="Например, Д-12" autocomplete="off"></label>
+          <label>Чертёж и версия <input id="drawing" maxlength="30" placeholder="КЖ-03, ред. 2" autocomplete="off"></label>
+          <p>В акт попадут отметки и замеры из восьми пунктов выше. Решение и подписи внесите от руки.</p>
+          <details><summary>Семь фото для приложения</summary><p>Дно, подготовка, общий вид, рабочая сетка с рулеткой, край с фиксаторами, угол, стык с видимыми концами нахлёста.</p></details>
+          <small>Поля остаются в браузере до перезагрузки.</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="frame chapter guide-split guide-border" id="contracts">
+      <div><h2>Что закрепляем в договоре</h2><p>Если возникнет спор, у вас останутся замеры и фото. Любые изменения стороны согласуют письменно.</p></div>
+      <div data-for="builder client">
+        <details><summary>Кто и что подписывает</summary>
+          <p>К работе допускаются действующие ООО и ИП. Два коротких договора связывают «Уровень» с подрядчиком и с семьёй. Первый закрепляет прямую цену и оплату за заказ. Второй описывает проверку без доплат для семьи.</p>
+          <p>К договору подряда между семьёй и строителем добавляется один лист. В нём условия доступа на участок, осмотра, исправлений и допуска до бетонирования.</p>
+        </details>
+        <details><summary>Если инженер обнаружил отклонение</summary><p>В акт попадают место, размер по чертежу и фактический замер. Подрядчик устраняет своё нарушение за свой счёт. Если спор касается проекта, вопрос решает конструктор. Без чертежа инженер запросит данные и не подпишет допуск. Пожелание по внешнему виду не меняет допуски.</p></details>
+        <details><summary>Если выезд сорвался</summary><p>При срыве по вине «Уровня» замена бесплатна. Возмещаются разумные расходы на перенос или простой, подтверждённые документами, по условиям договора. Ранний платный заказ техники до допуска в эту гарантию не входит.</p></details>
+        <details><summary>Если бетон залили без допуска</summary><p>Скрытые участки нельзя подписать задним числом. Если подрядчик нарушил согласованный порядок, он организует обследование за свой счёт. Оплату и устранение нарушений стороны решают по договору и закону.</p></details>
+        <details><summary>Можно ли заменить материал ради экономии</summary><p>Сначала нужно согласовать безопасный вариант с проектировщиком. Семья получит новую цену и последствия изменения. Подрядчик ждёт письменного решения до начала работ. Молчание не считается согласием.</p></details>
+      </div>
+      <div data-for="auditor" hidden>
+        <details open><summary>Фиксированная оплата</summary><p>Оплата инженера одинакова при любом результате. Доплат за найденные замечания нет.</p></details>
+        <details open><summary>Границы осмотра</summary><p>Инженер не меняет проект, цену и сроки, не руководит бригадой. Без рабочего чертежа запрашивает данные. Акт не заменяет обязательные документы, геологию или испытания бетона.</p></details>
+        <details><summary>Если стороны не согласны</summary><p>Запишите обе позиции в акт. Укажите, кто уточнит решение, в какой срок и какой замер повторить. Сверьте исправление до подписания допуска.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="frame">
+    <a class="line return-guide" href="index.html#rules">К правилам отбора</a>
+    <small>Образец условий для обсуждения. Данные в примерах условные.</small>
+    <button class="line print-guide" data-print="role">Печать / PDF</button>
+  </footer>
+  <div id="paper"></div>
+</div>
+</body>
+</html>
